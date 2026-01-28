@@ -864,12 +864,13 @@ function Sidebar:build_outline(find_node)
     end
 
     local line = lineno_prefix .. pref_str
+	local name = type(node.name) == 'table' and table.concat(node.name, '') or node.name
     local icon_pref = 0
     if node.icon ~= '' then
       line = line .. ' ' .. node.icon
       icon_pref = 1
     end
-    line = line .. ' ' .. node.name
+    line = line .. ' ' .. name
 
     -- Start from left of icon col
     local hl_start = #pref_str + #lineno_prefix + icon_pref
